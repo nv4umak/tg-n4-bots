@@ -79,31 +79,45 @@ async def transcribe(audio: Path, lang: str) -> dict:
     }
 
 
-async def evaluate(user_prompt: str) -> dict:
+def _error_code(e: BadRequestError) -> str | None:
+    body = e.body if isinstance(e.body, dict) else {}
+    return (body.get("error") or {}).get("code")
+
+
+async def complete_json(system: str, user: str, schema: dict, name: str, temperature: float = 0.3) -> dict:
+    """One chat call that returns JSON matching the schema."""
     messages = [
-        {"role": "system", "content": SYSTEM_PROMPT},
-        {"role": "user", "content": user_prompt},
+        {"role": "system", "content": system},
+        {"role": "user", "content": user},
     ]
-    try:
+    strict = {"type": "json_schema", "json_schema": {"name": name, "strict": True, "schema": schema}}
+
+    async def ask(response_format: dict, **extra) -> dict:
         resp = await client().chat.completions.create(
             model=config.GROQ_MODEL,
             messages=messages,
-            temperature=0.3,
+            temperature=temperature,
             max_completion_tokens=8000,
-            response_format={
-                "type": "json_schema",
-                "json_schema": {"name": "speech_evaluation", "strict": True, "schema": EVAL_SCHEMA},
-            },
+            response_format=response_format,
+            **extra,
         )
-    except BadRequestError as e:
-        # The model may not support strict schemas: fall back to JSON mode with the schema in the prompt.
-        log.warning("Strict JSON schema rejected (%s), falling back to json_object", e)
-        messages[0]["content"] += "\n\nReturn ONLY JSON matching this schema:\n" + json.dumps(EVAL_SCHEMA)
-        resp = await client().chat.completions.create(
-            model=config.GROQ_MODEL,
-            messages=messages,
-            temperature=0.3,
-            max_completion_tokens=8000,
-            response_format={"type": "json_object"},
-        )
-    return json.loads(resp.choices[0].message.content)
+        return json.loads(resp.choices[0].message.content)
+
+    # Even in strict mode Groq sometimes rejects the model's own JSON (about 1 in 3 for the big
+    # weekly focus schema). Retrying helps, and low reasoning effort almost never fails.
+    for extra in ({}, {}, {"reasoning_effort": "low"}, {"reasoning_effort": "low"}):
+        try:
+            return await ask(strict, **extra)
+        except BadRequestError as e:
+            if _error_code(e) != "json_validate_failed":
+                log.warning("Strict JSON schema rejected (%s), falling back to json_object", e)
+                break
+            log.warning("%s: Groq rejected the model's JSON, retrying", name)
+
+    # The model may not support strict schemas: use JSON mode with the schema in the prompt.
+    messages[0]["content"] += "\n\nReturn ONLY JSON matching this schema:\n" + json.dumps(schema)
+    return await ask({"type": "json_object"})
+
+
+async def evaluate(user_prompt: str) -> dict:
+    return await complete_json(SYSTEM_PROMPT, user_prompt, EVAL_SCHEMA, "speech_evaluation")

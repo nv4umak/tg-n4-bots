@@ -7,6 +7,16 @@ import json
 CATEGORIES = ("communication", "language", "content")
 
 CONTEXTS = {
+    "class": {
+        "label": "English class",
+        "emoji": "📚",
+        "rubric": """Speaking practice in an English class: answering a question, retelling, discussing a topic.
+- Communication: answers the question directly, connected speech with linking words, steady flow,
+  no long stalls while searching for words.
+- Language: grammar accuracy (tenses, articles, prepositions), range of vocabulary, natural collocations
+  instead of word-for-word translation, varied sentence patterns.
+- Content: a clear opinion with a reason and an example, enough detail, stays on topic.""",
+    },
     "hr": {
         "label": "HR interview",
         "emoji": "💼",

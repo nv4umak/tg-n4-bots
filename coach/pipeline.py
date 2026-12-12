@@ -1,4 +1,4 @@
-"""audio -> metrics + transcript -> coach evaluation -> focus tracking -> saved session."""
+"""listen: audio -> transcript + metrics. coach_focus: evaluation -> focus tracking -> saved session."""
 
 from __future__ import annotations
 
@@ -20,25 +20,43 @@ HISTORY_KEYS = ("fillers_per_min", "hesitation_per_min", "words_per_min", "pitch
 Progress = Callable[[str], Awaitable[None]]
 
 
-async def analyze(db: DB, user_id: int, src: Path, context: str, progress: Progress) -> dict:
+async def listen(src: Path, progress: Progress, transcript_only: bool = False) -> dict:
+    """Audio -> transcript with timestamps, plus voice and filler metrics unless transcript_only."""
     with tempfile.TemporaryDirectory() as tmp:
         await progress("🎧 Converting audio…")
         files = await prepare(src, Path(tmp))
 
-        await progress("📏 Measuring voice: pace, pauses, pitch…")
-        voice_task = asyncio.create_task(asyncio.to_thread(analyze_voice, files["wav"]))
+        voice_task = None
+        if not transcript_only:
+            await progress("📏 Measuring voice: pace, pauses, pitch…")
+            voice_task = asyncio.create_task(asyncio.to_thread(analyze_voice, files["wav"]))
         lang = await groq_client.detect_language(files["probe"])
 
         await progress(f"📝 Transcribing ({LANG_FULL.get(lang, lang)}, fillers kept)…")
         tr = await groq_client.transcribe(files["upload"], lang)
-        voice = await voice_task
+        voice = await voice_task if voice_task else {}
 
-    if len(tr["text"].split()) < 5:
+    if len(tr["text"].split()) < (1 if transcript_only else 5):
         raise AudioError("I couldn't hear enough speech in this recording.")
+    if not tr["segments"]:
+        end = tr["words"][-1]["end"] if tr["words"] else voice.get("duration_s", 0.0)
+        tr["segments"] = [{"text": tr["text"], "start": 0.0, "end": end}]
 
-    fillers = analyze_fillers(tr["text"], tr["words"], lang, tr["segments"])
-    metrics = {**voice, **fillers}
+    lang_name = LANG_FULL.get(lang, lang)
+    return {
+        **tr,
+        "lang": lang,
+        "lang_name": lang_name,
+        "feedback_lang": LANG_FULL.get(lang, "English") if config.FEEDBACK_LANG == "auto"
+        else LANG_FULL.get(config.FEEDBACK_LANG, config.FEEDBACK_LANG),
+        "metrics": {} if transcript_only
+        else {**voice, **analyze_fillers(tr["text"], tr["words"], lang, tr["segments"])},
+    }
 
+
+async def coach_focus(db: DB, user_id: int, rec: dict, context: str) -> dict:
+    """Weekly focus: evaluate, check the active focuses, save the session."""
+    metrics, lang = rec["metrics"], rec["lang"]
     active = {c: db.active_focus(user_id, c) for c in CATEGORIES}
     history = [
         {"date": s["created_at"][:10], "context": s["context"],
@@ -46,15 +64,12 @@ async def analyze(db: DB, user_id: int, src: Path, context: str, progress: Progr
          "scores": [s["score_communication"], s["score_language"], s["score_content"]]}
         for s in db.recent_sessions(user_id, 6)
     ]
-    feedback_lang = LANG_FULL.get(lang, "English") if config.FEEDBACK_LANG == "auto" \
-        else LANG_FULL.get(config.FEEDBACK_LANG, config.FEEDBACK_LANG)
 
-    await progress("🧠 Coach is thinking…")
     evaluation = await groq_client.evaluate(build_user_prompt(
         context=context,
-        speech_lang=LANG_FULL.get(lang, lang),
-        feedback_lang=feedback_lang,
-        transcript=annotate_transcript(tr["text"], tr["words"]),
+        speech_lang=rec["lang_name"],
+        feedback_lang=rec["feedback_lang"],
+        transcript=annotate_transcript(rec["text"], rec["words"]),
         metrics=metrics,
         metric_history=history,
         active_focus=active,
@@ -64,7 +79,7 @@ async def analyze(db: DB, user_id: int, src: Path, context: str, progress: Progr
     for c in CATEGORIES:
         evaluation[c]["score"] = max(1, min(10, int(evaluation[c]["score"])))
 
-    session_id = db.add_session(user_id, context, lang, voice["duration_s"], tr["text"], metrics, evaluation)
+    session_id = db.add_session(user_id, context, lang, metrics["duration_s"], rec["text"], metrics, evaluation)
     outcomes = {c: update_focus(db, user_id, c, active[c], evaluation[c], session_id) for c in CATEGORIES}
 
     regressions = []

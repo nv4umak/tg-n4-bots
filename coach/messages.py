@@ -42,11 +42,16 @@ def _status_line(o: dict) -> str:
     return ""
 
 
+def transcript_file(rec: dict) -> str:
+    lines = [f"[{_mmss(s['start'])}] {s['text'].strip()}" for s in rec["segments"]]
+    return "\n".join(lines) + "\n"
+
+
 def report(r: dict) -> str:
     ev, m = r["evaluation"], r["metrics"]
     ctx = CONTEXTS[r["context"]]
     out = [
-        f"{ctx['emoji']} <b>{ctx['label']}</b> · {_mmss(m['duration_s'])} · {r['lang'].upper()}",
+        f"🎯 <b>Weekly focus</b> · {ctx['label']} · {_mmss(m['duration_s'])} · {r['lang'].upper()}",
         f"<i>{e(ev['headline'])}</i>",
     ]
     for c in CATEGORIES:
