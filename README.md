@@ -37,3 +37,19 @@ This needs `ffmpeg` installed (`brew install ffmpeg`).
 
 - Telegram bots can download files of 20 MB at most (about 20 min of m4a at 128 kbps).
 - Language mistakes come from the transcript, and Whisper sometimes "fixes" grammar, so small slips can be missed.
+
+---
+
+# 🎵 YouTube → MP3 bot
+
+A separate bot in `yt2mp3_bot.py`. Send it a YouTube link (video, Shorts, youtu.be, YouTube Music) and it replies with just the mp3, named after the video. Several links in one message work too.
+
+```bash
+# .env: BOT_TOKEN_YT2MP3=...  (a different bot from the coach)
+.venv/bin/python yt2mp3_bot.py
+```
+
+- Needs `ffmpeg` and a JavaScript runtime for YouTube: `node` 22+ or `deno`.
+- Telegram bots can upload 50 MB at most. Audio is 192 kbps, and the bitrate drops for videos over about 33 minutes so the file fits (up to about 3.3 hours).
+- `ALLOWED_USER_IDS` limits who can use it, same as the coach. Empty means anyone.
+- If downloads start failing, YouTube probably changed something: `.venv/bin/pip install -U "yt-dlp[default]"`.

@@ -3,3 +3,4 @@ groq>=1.7,<2
 praat-parselmouth>=0.4.7
 numpy>=2
 python-dotenv>=1.2
+yt-dlp[default]>=2026.12.6
