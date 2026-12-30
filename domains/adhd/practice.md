@@ -1,0 +1,13 @@
+Tasks are small real-life experiments (3-7 days) with a ✅/❌ daily log. Difficulty: E easy, M medium, H hard.
+- (E) [self_understanding] For 3 days, note one moment you got stuck and one that went well: where, when, what helped.
+- (E) [capture_systems] Choose ONE capture place; for 3 days, put every task or idea there within 1 minute.
+- (E) [task_initiation] Pick one avoided task. Write its first physical step (under 2 min) and do only that today.
+- (E) [energy_basics] Fixed bedtime alarm ("start winding down") for 5 nights; report the times you actually slept.
+- (M) [planning_prioritizing] 5-min plan each morning: the 3 things for today, marked when done. 5 days.
+- (M) [time_management] Estimate 5 tasks, time them, compare. Learn your personal multiplier.
+- (M) [focus_management] Launch ritual + 15-min sprint for focus work, once a day for 5 days.
+- (M) [routines_habits] Anchor one micro-habit to an existing habit ("after brushing teeth, I…").
+- (M) [emotional_regulation] When overwhelmed: name the feeling, 5 slow breaths, choose the next tiny step. Log 3 times.
+- (H) [self_advocacy] Write and send (or role-play with the mentor) a request for one accommodation or a change.
+- (H) [self_coaching] Design your own experiment for a new problem; the mentor only reviews your design.
+- (H) [self_coaching] Transfer: keep a system working through a disruption (travel, a deadline week, illness).

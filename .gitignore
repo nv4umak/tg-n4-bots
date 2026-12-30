@@ -3,3 +3,4 @@ __pycache__/
 .env
 data/
 *.m4a
+.DS_Store

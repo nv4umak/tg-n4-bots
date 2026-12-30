@@ -8,37 +8,12 @@ articulation rate, pauses and pitch statistics. Same idea here, in Parselmouth.
 
 from __future__ import annotations
 
-import asyncio
 from pathlib import Path
 
 import numpy as np
 import parselmouth
 
-
-class AudioError(Exception):
-    pass
-
-
-async def _ffmpeg(*args: str) -> None:
-    proc = await asyncio.create_subprocess_exec(
-        "ffmpeg", "-y", "-hide_banner", "-loglevel", "error", *args,
-        stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.PIPE,
-    )
-    _, err = await proc.communicate()
-    if proc.returncode != 0:
-        raise AudioError(f"ffmpeg failed: {err.decode(errors='ignore')[-400:]}")
-
-
-async def prepare(src: Path, workdir: Path) -> dict[str, Path]:
-    """m4a/ogg/mp3/... -> 16 kHz mono WAV (for Praat) + small Opus files (for Whisper upload)."""
-    wav = workdir / "speech.wav"
-    upload = workdir / "speech.ogg"
-    probe = workdir / "probe.ogg"
-    await _ffmpeg("-i", str(src), "-vn", "-ac", "1", "-ar", "16000", str(wav))
-    # Opus at 32 kbps is about 0.24 MB/min, so long recordings stay under Groq's upload limit.
-    await _ffmpeg("-i", str(wav), "-c:a", "libopus", "-b:a", "32k", str(upload))
-    await _ffmpeg("-i", str(wav), "-t", "30", "-c:a", "libopus", "-b:a", "32k", str(probe))
-    return {"wav": wav, "upload": upload, "probe": probe}
+from mentor.audio import AudioError
 
 
 def _runs(mask: np.ndarray) -> list[tuple[int, int]]:

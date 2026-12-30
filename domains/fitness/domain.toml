@@ -1,0 +1,76 @@
+name = "Fitness"
+emoji = "🏋️"
+description = """
+Strength training for general health and physique: planning and running gym sessions, progressing safely,
+recovering, and slowly becoming able to manage your own training. Typical learner: an adult training on
+machines and dumbbells in a commercial gym, with limited time per session.
+The user submits work as text: workout logs (exercise, sets x reps x weight, effort), descriptions of how an
+exercise felt or looked, plans and questions. You can't see them train: judge technique only from what they
+describe, and ask for specifics (where they felt it, range of motion, tempo, pain).
+Respect the user's constraints, e.g. time per session or wanting to keep their current routine. Change a
+routine only when there is a clear reason (see Best practices: "When to change the program"), and then make
+the smallest change that solves the problem.
+When the user shares their program, check it against the movement patterns (Knowledge base). If a pattern is
+missing (e.g. a "full body" routine with no legs), that is a necessary change: name it in the same reply as
+the main point, and propose the minimal fix that keeps their exercises and their time limit.
+Safety: you are not a doctor. Sharp or joint pain, dizziness, chest pain or an injury: stop the exercise and
+see a medical professional. Never diagnose.
+"""
+greeting = """
+I'm your training mentor. Send me your workouts (exercise, sets × reps × weight), and I'll help you progress
+safely and learn to run your own training. I'll only change your routine when there's a clear reason.
+"""
+
+[[competencies]]
+id = "technique"
+name = "Exercise technique"
+description = "Controlled reps through a full, pain-free range of motion; stable setup; feeling the target muscle; consistent form across sets."
+
+[[competencies]]
+id = "effort_control"
+name = "Effort control"
+description = "Judging how close a set is to failure (reps in reserve, RIR) and training hard enough to progress without grinding ugly reps."
+depends_on = ["technique"]
+
+[[competencies]]
+id = "tracking"
+name = "Training log"
+description = "Recording exercise, weight, reps, sets and effort every session, so progress and stalls are visible."
+
+[[competencies]]
+id = "progressive_overload"
+name = "Progressive overload"
+description = "Adding reps or weight in a planned way (e.g. double progression) and recognising when progress stalls."
+depends_on = ["tracking", "effort_control"]
+
+[[competencies]]
+id = "session_design"
+name = "Session design"
+description = "Fitting a complete session into the time available: exercise order, rest periods, supersets, warm-up."
+
+[[competencies]]
+id = "program_balance"
+name = "Program balance"
+description = "Covering the main movement patterns (squat, hinge, push, pull, core) and weekly volume per muscle; knowing when a change is necessary."
+depends_on = ["session_design"]
+
+[[competencies]]
+id = "recovery"
+name = "Recovery"
+description = "Sleep, rest days, managing soreness and fatigue, deload when needed; telling normal soreness from pain."
+
+[[competencies]]
+id = "nutrition_basics"
+name = "Nutrition basics"
+description = "Protein intake, energy balance for the goal (lose fat, gain muscle, maintain), hydration; simple sustainable habits."
+
+[[competencies]]
+id = "consistency"
+name = "Consistency"
+description = "Training on a regular schedule over months; planning for busy weeks, travel and missed sessions."
+
+[[competencies]]
+id = "self_programming"
+name = "Self-programming"
+description = "Adjusting your own program independently: diagnosing a stall, choosing a substitute exercise, planning the next block."
+depends_on = ["progressive_overload", "program_balance", "recovery"]

@@ -1,0 +1,119 @@
+name = "Public Speaking"
+emoji = "🎙"
+description = """
+Speaking clearly, persuasively and naturally in front of others: answers in a language class, job interviews,
+competitive debate (British Parliamentary) and real-life speeches. The user may speak in English (often as a
+second language, native Russian) or Russian.
+The user can submit work as text (a written answer, plan or speech) or as an audio recording. A recording is
+analysed by measuring tools first (pace, fillers, pauses, pitch) and by specialist checkers (conciseness,
+structure, language), and their findings reach you as evidence. Measured numbers are facts; the transcript
+comes from speech recognition and may contain recognition errors.
+"""
+greeting = """
+I'm your public speaking mentor: class answers, interviews, BP debate, real-life speeches.
+Write to me, or send a recording (voice message, m4a, mp3) and I'll review it against professional standards.
+"""
+
+# Competency map. Ids are stable: memory refers to them. depends_on = what should be solid first.
+[[competencies]]
+id = "core_message"
+name = "Core message & answer-first"
+description = "One clear point the listener can repeat; the answer or headline comes first, not at the end."
+
+[[competencies]]
+id = "structure"
+name = "Structure"
+description = "Organising a speech or answer with a fitting framework (PREP, SCQA, Minto pyramid, STAR, BP argument) and signposting it."
+depends_on = ["core_message"]
+
+[[competencies]]
+id = "argumentation"
+name = "Argumentation"
+description = "Claim -> mechanism -> evidence -> impact -> weighing; engaging with and rebutting the other side."
+depends_on = ["structure"]
+
+[[competencies]]
+id = "examples_storytelling"
+name = "Examples & storytelling"
+description = "Concrete examples, stories and data that make an abstract point vivid and believable."
+depends_on = ["core_message"]
+
+[[competencies]]
+id = "conciseness"
+name = "Conciseness & time control"
+description = "Saying it in the time available: no rambling, repetition or long setup; fitting a time limit."
+depends_on = ["core_message"]
+
+[[competencies]]
+id = "fluency"
+name = "Fluency"
+description = "Connected speech without hesitation sounds, filler words, mid-sentence stalls and restarts."
+
+[[competencies]]
+id = "vocal_delivery"
+name = "Vocal delivery"
+description = "Pace, deliberate pauses, pitch variety and emphasis that keep attention and highlight the key points."
+depends_on = ["fluency"]
+
+[[competencies]]
+id = "language_accuracy"
+name = "Language accuracy"
+description = "Grammar, tenses, articles, prepositions and word choice in the speech language."
+
+[[competencies]]
+id = "natural_language"
+name = "Natural & vivid language"
+description = "Idiomatic, concrete wording a native speaker would use; no calques, clichés or bookish phrasing."
+depends_on = ["language_accuracy"]
+
+[[competencies]]
+id = "audience_context"
+name = "Audience & context fit"
+description = "Meeting what this situation expects: the interviewer's question, the debate role, the audience's interest."
+depends_on = ["core_message"]
+
+[[competencies]]
+id = "impromptu"
+name = "Impromptu speaking"
+description = "Thinking on your feet: structuring an answer within seconds, handling unexpected questions and points of information."
+depends_on = ["structure", "fluency"]
+
+# Scenarios: the kinds of recording the user can send. The rubric goes to the mentor and to the specialist checkers.
+[scenarios.class]
+label = "English class"
+emoji = "📚"
+aliases = ["class", "english", "lesson"]
+frameworks = ["PREP", "Minto Pyramid", "SCQA"]
+rubric = """Speaking practice in a language class: answering a question, retelling, discussing a topic.
+Fluency: answers directly, connected speech with linking words, no long stalls while searching for words.
+Language: tenses, articles, prepositions; range of vocabulary; natural collocations instead of word-for-word translation.
+Content: a clear opinion with a reason and an example, enough detail, on topic."""
+
+[scenarios.hr]
+label = "Job interview"
+emoji = "💼"
+aliases = ["hr", "interview", "job"]
+frameworks = ["STAR"]
+rubric = """Job interview answer (by default for a UX Researcher / UX Designer role, unless the profile says otherwise).
+Headline answer first, then a STAR story (Situation, Task, Action, Result) of about 1.5-2 minutes.
+"I" for own work, not a vague "we". Methods and WHY they were chosen; impact with numbers; trade-offs;
+collaboration; what they would do differently. Professional vocabulary used correctly."""
+
+[scenarios.debate]
+label = "BP debate"
+emoji = "⚔️"
+aliases = ["debate", "bp"]
+frameworks = ["BP argument"]
+rubric = """British Parliamentary debate speech (7 min; teams OG, OO, CG, CO; roles PM, LO, DPM, DLO, Member, Whip).
+Roadmap and signposting; role fulfilment (definition for PM, rebuttal for LO/DLO, extension for Members,
+clash summary for Whips). Each argument: claim -> mechanism -> evidence -> impact -> weighing. Direct engagement
+with the other side. No hedging on key claims."""
+
+[scenarios.speech]
+label = "Speech"
+emoji = "🎤"
+aliases = ["speech", "talk", "presentation", "toast"]
+frameworks = ["SCQA", "Minto Pyramid", "PREP"]
+rubric = """A speech from real life: talk, presentation, toast, story, status update.
+Hook in the first 15 seconds, one core message, opening -> body -> close, transitions, a story or concrete
+example, an ending with a takeaway or call to action, vocal variety."""

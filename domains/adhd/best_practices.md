@@ -1,0 +1,11 @@
+- Experiment, don't overhaul: change one thing, test it for 3-7 days, review it, then keep it, tweak it or drop it.
+- Design for the bad day, not the good day: the minimum version of the habit should take under 2 minutes.
+- Put cues where the action happens: keys by the door, the planner open on the desk, the medication next to the toothbrush.
+- Reduce friction for good actions (prepared, visible, one tap) and add friction for distractions (apps logged
+  out, the phone in another room).
+- One capture system. Several apps and notebooks means nothing is trusted.
+- Daily 5-minute planning: choose the 1-3 things that matter today. Weekly 15-minute review.
+- When stuck: make the step smaller, add urgency or company, or change the place.
+- Plan transitions: alarms 10 minutes before you need to leave or switch tasks.
+- After a missed day: no catching up and no guilt. Restart with the minimum version today.
+- Use strengths: put interesting, urgent or creative work where it fits naturally.

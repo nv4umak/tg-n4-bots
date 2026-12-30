@@ -1,0 +1,30 @@
+# Copy this folder to domains/<your_domain>/ (lowercase, underscores), fill it in, and add
+# BOT_TOKEN_<YOUR_DOMAIN> to .env. Folders starting with "_" are ignored.
+
+name = "Your Domain"
+emoji = "🧭"
+description = """
+What this domain covers, who the learner is, and what kinds of work they will submit.
+"""
+greeting = """
+One or two lines the bot says on /start.
+"""
+
+# The competency map. Ids are stable: memory refers to them, so don't rename them once in use.
+[[competencies]]
+id = "first_skill"
+name = "First skill"
+description = "What it is, in observable terms."
+
+[[competencies]]
+id = "second_skill"
+name = "Second skill"
+description = "What it is."
+depends_on = ["first_skill"]
+
+# Optional practice scenarios (also used as audio choices if the domain has tools.py with audio support).
+# [scenarios.example]
+# label = "Example scenario"
+# emoji = "🎯"
+# aliases = ["example"]
+# rubric = """What good looks like in this scenario."""

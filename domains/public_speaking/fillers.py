@@ -1,7 +1,7 @@
 """Filler words, repetitions, pace and pauses from a Whisper transcript with word timestamps.
 
 Whisper normally removes "um/uh". We keep them by giving Whisper a prompt that is
-full of fillers (see transcribe.FILLER_PROMPTS), which makes it transcribe verbatim.
+full of fillers (see tools.FILLER_PROMPTS), which makes it transcribe verbatim.
 """
 
 from __future__ import annotations

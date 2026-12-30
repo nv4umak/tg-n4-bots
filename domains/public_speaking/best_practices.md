@@ -1,0 +1,12 @@
+- Answer first. State the point or headline in the first sentence, then support it.
+- Prepare the opening and the closing word for word; keep the middle as key points, not a script.
+- One message per talk; cut whatever doesn't serve it.
+- Signpost: preview the structure and mark transitions out loud.
+- Concrete over abstract: a number, a name, a moment.
+- In interviews: a story per competency, prepared in STAR; quantify results; say "I" for your actions.
+- In BP debate: always spell out the mechanism and do the weighing explicitly; engage with the strongest version of
+  the other side's case; fulfil your role first.
+- Pause instead of filling; pause before and after the key sentence.
+- Practise out loud, record, listen back. Silent rehearsal does not train speaking.
+- Time every practice. Respect time limits: going over is a failure even when the content is good.
+- Close deliberately: summarise the point or give a call to action. Never end with "so… yeah, that's it".
